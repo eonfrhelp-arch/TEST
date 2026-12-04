@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* ---------- Nola Soda (package index.css) ---------- */
+/* Proximity, and the only snap targets on the page are the five flash landings in
+   section three. Everywhere else there is nothing to snap to, so scrolling is
+   untouched; inside section three, letting go near a landing carries the flash the
+   rest of the way home. Mandatory would fight the headline's continuous exit. */
+html { scroll-snap-type: y proximity; }
+body { -webkit-font-smoothing: antialiased; }
+[id] { scroll-margin-top: 96px; }
+/* Phones have no header bar, so a section lands on its own top edge. */
+@media (max-width: 1023px) { [id] { scroll-margin-top: 0; } }
+
+/* Masked line reveal — text rises up from behind a clipped edge on entry, the
+   donmolinico treatment. The mask clips generously on the sides and top (italic
+   overhang and ascenders never cut) and just below the baseline; the item waits
+   below (translate in em, which resolves reliably where a % translate did not)
+   and rises to 0 when an ancestor is marked [data-inview]. Supporting elements
+   fade up instead of masking, so multi-line copy is never clipped. */
+.rise-mask { display: inline-block; clip-path: inset(-45% -10% -32% -10%); }
+.rise-item {
+  display: inline-block;
+  transform: translateY(1.42em);
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-inview="true"] .rise-item { transform: translateY(0); }
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-inview="true"] .fade-up { opacity: 1; transform: translateY(0); }
+/* Opacity only — for elements whose transform is already spoken for (the review
+   cards' lift, the hero cans' tilt). */
+.fade-in { opacity: 0; transition: opacity 0.9s ease; }
+[data-inview="true"] .fade-in { opacity: 1; }
+
+/* Cans drift and tilt gently. translateY is a share of the can's own height so
+   the motion scales with the stage; --bob-rot / --bob-lift vary per can so the
+   three never move in lockstep. Sits on its own element so it never fights the
+   static rotation above it or the reveal transform below. */
+@keyframes nova-bob {
+  0%, 100% { transform: translateY(0) rotate(calc(var(--bob-rot) * -1)); }
+  50%      { transform: translateY(calc(var(--bob-lift) * -1)) rotate(var(--bob-rot)); }
+}
+.nova-bob {
+  --bob-rot: 1.4deg;
+  --bob-lift: 2.6%;
+  animation: nova-bob var(--bob-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+  will-change: transform;
+}
+
+/* Continuous rotation. Direction and speed are per-element so two spinning things
+   never lock into the same rhythm. */
+@keyframes nova-spin { to { transform: rotate(360deg); } }
+.nova-spin {
+  animation: nova-spin var(--spin-dur, 24s) linear infinite;
+  animation-direction: var(--spin-dir, normal);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* A wider, slower drift than nova-bob — for the background die-cuts, which travel a
+   long way but must never pull attention. */
+@keyframes nova-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(var(--drift-x, 0px), var(--drift-y, -28px), 0); }
+}
+.nova-drift {
+  animation: nova-drift var(--drift-dur, 18s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+  will-change: transform;
+}
+
+/* What's inside: the hairlines draw in from the left and the colour dots pop. Same
+   trigger as the rest of the page — an ancestor marked [data-inview]. */
+.in-rule {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-inview="true"] .in-rule { transform: scaleX(1); }
+.in-dot {
+  transform: scale(0);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-inview="true"] .in-dot { transform: scale(1); }
+
+/* Phones: a horizontal rail of cards that snaps, native. `.nola-rail-center` snaps the
+   card to the middle (the reviews carousel); plain `.nola-rail` snaps to the start (the
+   flavours). overscroll-behavior stops an end-of-rail swipe from going Back in iOS. */
+/* touch-action: a horizontal rail with mandatory snap otherwise claims the whole gesture on
+   iOS — a mostly-vertical drag that starts on a card gets swallowed, so the page stalls and
+   then jumps once the rail settles. pan-x leaves the rail its own axis and hands every
+   vertical drag straight to the page. */
+.nola-rail { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+             overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+             touch-action: pan-x pinch-zoom;
+             scrollbar-width: none; }
+.nola-rail::-webkit-scrollbar { display: none; }
+.nola-rail > * { scroll-snap-align: start; flex: none; }
+.nola-rail-center > * { scroll-snap-align: center; }
+/* The only y-snap targets live in the desktop tree; on phones proximity snap can fight
+   a horizontal rail in Safari, so it is off there. */
+@media (max-width: 1023px) { html { scroll-snap-type: none; } }
+
+/* The flash-card stack sits a little lower than the frame on phones, clear of the heading. */
+[data-pm-box] { --pm-drop: 34px; }
+
+/* Tablets (640–1023px) run the phone tree, and both of its full-bleed photographs are
+   sized in cqw — so on a wide tablet they blow up to twice the height of the band and
+   read as a crop rather than a picture. Only there, they are scaled back down about
+   their own anchor: the photo band's from its top edge, the can wall's from its foot. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  [data-pm-box] { --pm-drop: -18px; --pm-card-scale: 0.78; }
+  .nola-photo-m { transform: scale(0.62); transform-origin: top center; }
+  .nola-wall-m  { transform: scale(0.6);  transform-origin: bottom center; }
+  /* The footer's waitlist block sits on the wordmark's bottom edge (2026-09-15). */
+  /* Tablets: the sub-headline breaks before "launch". */
+  .nola-wait-br { display: block; }
+  [data-fm-wait] { top: auto !important; bottom: calc(90 * var(--m)); width: calc(160 * var(--m)) !important; }
+  /* Tablets keep the frame's full-size wordmark; phones shrink it (FooterMobile). */
+  .nola-fm-logo { left: calc(201.6 * var(--m)) !important; top: calc(207 * var(--m)) !important; width: calc(171.8 * var(--m)) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-item, .fade-up, .fade-in, .in-rule, .in-dot { transform: none; opacity: 1; transition: none; }
+  .nova-bob, .nova-spin, .nova-drift { animation: none; }
+}
